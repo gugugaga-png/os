@@ -12,6 +12,12 @@ LinuxOps Monitor adalah proyek sederhana untuk memantau kondisi sistem operasi L
 - Pencatatan log harian (`monitor_YYYY-MM-DD.log`) secara *append*, sehingga log lama tidak tertimpa
 - Skrip tetap berjalan (tidak *crash*) ketika server mati dan mencatat `STATUS: DOWN`
 
+## Arsitektur
+
+![Diagram arsitektur LinuxOps Monitor](docs/arsitektur.png)
+
+Garis putus-putus berarti skrip hanya membaca status OS, tidak mengendalikan kernel.
+
 ## Struktur Direktori
 
 ```
@@ -20,7 +26,7 @@ LinuxOps-Kelompok6/
 ├── logs/        # log monitoring harian
 ├── src/         # skrip: metrics.sh, monitor.sh
 ├── tests/       # matriks pengujian (test_matrix.md)
-├── evidence/    # bukti pengujian (log & screenshot)
+├── evidence/    # bukti pengujian (screenshot .jpg & log .txt)
 └── docs/        # dokumentasi
 ```
 
@@ -160,14 +166,50 @@ echo "Monitoring selesai! Hasil tersimpan di: $LOG_FILE"
 
 ### Tahap 3 — Uji 4 Skenario (5 Desember 2026)
 
-| ID | Skenario | Hasil yang diharapkan | Status |
-|---|---|---|---|
-| T01 | Server aktif & cek HTTP 8080 | HTTP 200, log mencatat `STATUS: OK` | Berhasil |
-| T02 | Jalankan skrip dua kali | Log bertambah 2 kali tanpa menimpa log lama (`grep -c "WAKTU"` = 2) | Berhasil |
-| T03 | Server dimatikan | Skrip tidak *crash*, log mencatat `STATUS: DOWN` | Berhasil |
-| T04 | Server dinyalakan ulang | Log mencatat pemulihan `STATUS: OK` | Berhasil |
+| ID | Skenario | Hasil yang diharapkan | Status | Bukti |
+|---|---|---|---|---|
+| T01 | Server aktif & cek HTTP 8080 | HTTP 200, log mencatat `STATUS: OK` | Berhasil | [gambar](evidence/T01_server_aktif.jpg) · [log](evidence/T01_server_aktif.txt) |
+| T02 | Jalankan skrip dua kali | Log bertambah 2 kali tanpa menimpa log lama (`grep -c "WAKTU"` = 2) | Berhasil | [gambar](evidence/T02_log_dua_kali.jpg) · [log](evidence/T02_log_dua_kali.txt) |
+| T03 | Server dimatikan | Skrip tidak *crash*, log mencatat `STATUS: DOWN` | Berhasil | [gambar](evidence/T03_server_down.jpg) · [log](evidence/T03_server_down.txt) |
+| T04 | Server dinyalakan ulang | Log mencatat pemulihan `STATUS: OK` | Berhasil | [gambar](evidence/T04_pemulihan.jpg) · [log](evidence/T04_pemulihan.txt) |
 
-Bukti pengujian tersimpan di `evidence/log_pengujian_2026-12-05.log`.
+Log lengkap seluruh pengujian: [`evidence/log_pengujian_2026-12-05.log`](evidence/log_pengujian_2026-12-05.log)
+
+## Bukti Pengujian
+
+### T01 — Server aktif, HTTP 200
+
+Terminal A menjalankan server, Terminal B menjalankan `ss -lnt | grep ':8080'` dan `curl -I` dengan hasil `HTTP/1.0 200 OK`.
+
+![T01 - Server aktif dan HTTP 200](evidence/T01_server_aktif.jpg)
+
+![T01 - Halaman web di browser](evidence/T01_halaman_web.jpg)
+
+Output teks: [`evidence/T01_server_aktif.txt`](evidence/T01_server_aktif.txt)
+
+### T02 — Skrip dijalankan dua kali
+
+`./src/monitor.sh` dijalankan dua kali, lalu `grep -c "WAKTU" logs/monitor_2026-12-05.log` menghasilkan 2 entri baru.
+
+![T02 - Log bertambah dua entri](evidence/T02_log_dua_kali.jpg)
+
+Output teks: [`evidence/T02_log_dua_kali.txt`](evidence/T02_log_dua_kali.txt)
+
+### T03 — Server dimatikan
+
+Server dihentikan dengan Ctrl+C. Skrip tetap selesai dan log mencatat `HTTP_CODE: 000 | STATUS: DOWN (Server tidak merespons)`.
+
+![T03 - STATUS DOWN](evidence/T03_server_down.jpg)
+
+Output teks: [`evidence/T03_server_down.txt`](evidence/T03_server_down.txt)
+
+### T04 — Server dinyalakan ulang
+
+Server dijalankan kembali, lalu skrip mencatat `HTTP_CODE: 200 | STATUS: OK`.
+
+![T04 - Pemulihan STATUS OK](evidence/T04_pemulihan.jpg)
+
+Output teks: [`evidence/T04_pemulihan.txt`](evidence/T04_pemulihan.txt)
 
 ## Catatan Troubleshooting
 
