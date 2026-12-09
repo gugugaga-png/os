@@ -13,8 +13,6 @@ Riwayat commit dapat dilihat dengan `git log --oneline --stat`.
 
 ## Refleksi individual
 
-Setiap anggota menulis 3–5 kalimat dengan kata-kata sendiri: apa yang dikerjakan, kendala yang ditemui, apa yang dipelajari tentang konsep OS, dan apa yang akan diperbaiki.
-
 ### Malik Mahogany Sitepu
 Pada Tahap 1, saya menyiapkan struktur direktori proyek ~/LinuxOps-Kelompok6, membuat halaman site/index.html, menjalankan HTTP server lokal pada 127.0.0.1:8080, serta menyusun skrip src/metrics.sh untuk membaca metrik sistem Linux. Salah satu hal yang perlu diperhatikan saat menyiapkan lingkungan adalah memastikan jalur direktori, izin eksekusi skrip (chmod +x), serta bind alamat lokal 127.0.0.1 agar tidak terbuka ke jaringan luar. Dari tahap ini, saya belajar bagaimana proses HTTP server mendengarkan port TCP (ss -lnt), merespons permintaan (curl -I), dan berinteraksi dengan informasi proses, memori, serta penyimpanan sistem operasi. Ke depannya, saya akan merapikan struktur berkas serta menyelaraskan penamaan direktori proyek sejak awal agar integrasi dengan tahap berikutnya lebih mulus.   
 
