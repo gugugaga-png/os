@@ -1,0 +1,20 @@
+digraph G {
+  rankdir=TB; bgcolor="white"; pad=0.3; nodesep=0.5; ranksep=0.7;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=13, color="#1b2a3a", penwidth=1.2, margin="0.25,0.15"];
+  edge [fontname="Helvetica", fontsize=10, color="#3a4a5a"];
+  user [label="Pengguna\nBrowser / curl", fillcolor="#1b2a3a", fontcolor="white"];
+  http [label="Layanan HTTP lokal\npython3 -m http.server\n127.0.0.1:8080", fillcolor="#0f7f86", fontcolor="white"];
+  site [label="site/index.html", fillcolor="#e8f1f3"];
+  os [label="Sistem Operasi Linux\nproses • memori • disk • socket", fillcolor="#24476b", fontcolor="white"];
+  mon [label="monitor.sh (Bash)\nuptime • free • df • ss • ps • curl", fillcolor="#f6dfa8"];
+  log [label="logs/monitor_YYYY-MM-DD.log\nbukti & analisis", fillcolor="#e3f2ef"];
+  test [label="tests/run_tests.sh\nT01–T04 → evidence/", fillcolor="#f2e6f7"];
+  user -> http [label="HTTP GET"];
+  http -> site [label="baca file"];
+  http -> os [label="proses + socket LISTEN"];
+  os -> mon [label="dibaca (read-only)", style=dashed];
+  mon -> http [label="health-check curl"];
+  mon -> log [label="tee -a"];
+  test -> mon [label="menjalankan"];
+  test -> http [label="start/stop server uji"];
+}
