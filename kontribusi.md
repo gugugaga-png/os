@@ -7,7 +7,7 @@
 | Malik | [2607411022] | Menyiapkan struktur folder, halaman `site/index.html`, menjalankan server HTTP lokal `127.0.0.1:8080` | `site/`, struktur folder | [hash commit / tanggal] |
 | Lazuar | [2607411005] | Menulis `monitor.sh` dan memvalidasi log | `src/monitor.sh`, `logs/monitor_2026-12-04.log` | Log 2026-12-04 host `lazware`; commit `470315e` |
 | Indra | [2607411023] | Menjalankan uji T01–T04, mengumpulkan screenshot & hasil aktual | `tests/`, `evidence/` | [hash commit / tanggal] |
-| Fahmi | [26074111029] | README, kontribusi, laporan, presentasi, pengemasan ZIP | `README.md`, `kontribusi.md`, `docs/` | [hash commit / tanggal] |
+| Fahmi | [2607411029] | README, kontribusi, laporan, presentasi, pengemasan ZIP | `README.md`, `kontribusi.md`, `docs/` | [hash commit / tanggal] |
 
 Riwayat commit dapat dilihat dengan `git log --oneline --stat`.
 
